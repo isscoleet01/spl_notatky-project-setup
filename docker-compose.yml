@@ -1,0 +1,63 @@
+# Оркестрація мікросервісів. Кожен сервіс - окремий контейнер (мікросервісна архітектура).
+# Шлюз - єдина публічна точка входу, сервіси доступні лише у внутрішній мережі.
+services:
+  auth:
+    build: .
+    command: php -S 0.0.0.0:8081 -t services/auth/public
+    environment:
+      - APP_ENV=production
+      - APP_SECRET=${APP_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_TTL=86400
+    volumes:
+      - auth_data:/app/services/auth/data
+      - logs:/app/var/logs
+    expose:
+      - "8081"
+    networks: [internal]
+    restart: unless-stopped
+
+  notes:
+    build: .
+    command: php -S 0.0.0.0:8082 -t services/notes/public
+    environment:
+      - APP_ENV=production
+      - APP_SECRET=${APP_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
+    volumes:
+      - notes_data:/app/services/notes/data
+      - uploads:/app/var/uploads
+      - cache:/app/var/cache
+      - logs:/app/var/logs
+    expose:
+      - "8082"
+    networks: [internal]
+    restart: unless-stopped
+
+  gateway:
+    build: .
+    command: php -S 0.0.0.0:8080 -t gateway/public gateway/public/index.php
+    environment:
+      - APP_ENV=production
+      - APP_SECRET=${APP_SECRET}
+      - JWT_SECRET=${JWT_SECRET}
+      - AUTH_SERVICE_URL=http://auth:8081
+      - NOTES_SERVICE_URL=http://notes:8082
+    volumes:
+      - uploads:/app/var/uploads
+      - logs:/app/var/logs
+    ports:
+      - "8080:8080"
+    depends_on: [auth, notes]
+    networks: [internal]
+    restart: unless-stopped
+
+volumes:
+  auth_data:
+  notes_data:
+  uploads:
+  cache:
+  logs:
+
+networks:
+  internal:

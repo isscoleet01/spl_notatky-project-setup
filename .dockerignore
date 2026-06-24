@@ -1,0 +1,7 @@
+.git
+var
+services/auth/data
+services/notes/data
+composer.phar
+.env
+**/*.log

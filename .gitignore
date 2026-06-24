@@ -1,0 +1,8 @@
+/vendor/
+/composer.phar
+/.env
+/var/
+/services/*/data/*.db
+/services/*/data/*.db-*
+*.log
+.DS_Store

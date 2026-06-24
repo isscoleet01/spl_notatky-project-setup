@@ -1,0 +1,26 @@
+{
+    "name": "nikolaienko/diary-platform",
+    "description": "Електронні щоденники та нотатники - завершене web-рішення (СМП, курсовий проєкт)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-openssl": "*",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.6",
+        "slim/twig-view": "^3.3"
+    },
+    "config": {
+        "preferred-install": "source",
+        "sort-packages": true
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Common\\": "shared/src/",
+            "App\\Auth\\": "services/auth/src/",
+            "App\\Notes\\": "services/notes/src/",
+            "App\\Gateway\\": "gateway/src/"
+        }
+    }
+}
